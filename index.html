@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>Township Manager V3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <div id="splash" class="screen active">
+    <div class="splashArt">
+      <div class="floatingLogo"></div>
+      <h1>Township Manager</h1>
+      <p>Pocket-style public works city builder</p>
+    </div>
+    <div class="startCard">
+      <h2>River Valley Township</h2>
+      <p>Grow a rural township, keep traffic flowing, dispatch crews, upgrade parks and infrastructure, and keep residents happy.</p>
+      <button id="startGame">Start Game</button>
+      <button id="howToPlay" class="secondary">How to Play</button>
+    </div>
+  </div>
+
+  <div id="gameScreen" class="screen">
+    <header id="topHud">
+      <div>
+        <strong>Township Manager</strong>
+        <span>River Valley Township</span>
+      </div>
+      <button id="pauseBtn">Pause</button>
+    </header>
+
+    <section id="stats">
+      <div><span>Budget</span><b>$<em id="budget">35000</em></b></div>
+      <div><span>Pop.</span><b><em id="population">1250</em></b></div>
+      <div><span>Traffic</span><b><em id="traffic">100</em>%</b></div>
+      <div><span>Happy</span><b><em id="happiness">100</em>%</b></div>
+    </section>
+
+    <main id="mapWrap">
+      <canvas id="game"></canvas>
+      <div id="notice"></div>
+      <button id="buildOpen" class="mapBtn left">Build</button>
+      <button id="upgradeOpen" class="mapBtn right">Upgrades</button>
+    </main>
+
+    <section id="drawer">
+      <div class="handle"></div>
+      <div id="selectedCard">
+        <div class="empty"><b>No work order selected</b><span>Tap an issue marker on a road.</span></div>
+      </div>
+
+      <div class="crewGrid">
+        <button class="crew" data-crew="roads"><i class="truck roads"></i><b>Roads</b><span id="roadsStatus">Ready</span></button>
+        <button class="crew" data-crew="grounds"><i class="truck grounds"></i><b>Grounds</b><span id="groundsStatus">Ready</span></button>
+        <button class="crew" data-crew="water"><i class="truck water"></i><b>Water</b><span id="waterStatus">Ready</span></button>
+        <button class="crew" data-crew="sewer"><i class="truck sewer"></i><b>Sewer</b><span id="sewerStatus">Ready</span></button>
+      </div>
+    </section>
+  </div>
+
+  <div id="modal" class="hidden">
+    <div class="modalCard">
+      <button id="closeModal">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
